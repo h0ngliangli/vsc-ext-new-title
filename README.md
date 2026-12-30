@@ -1,5 +1,7 @@
 # New Title
 
+[github.com/h0ngliangli/vsc-ext-new-title](https://github.com/h0ngliangli/vsc-ext-new-title) · MIT
+
 Show the **project name** in the VS Code window title instead of the current file name. When you keep several windows open, you can tell which project each one belongs to at a glance.
 
 The default title reads `file — project`. The file name comes first and changes constantly, so with a few windows open they all look alike. After installing this extension the title becomes:
@@ -62,6 +64,8 @@ Or open the Extensions view, click `...` in the top right, and choose `Install f
 
 Reload the window afterwards: `Developer: Reload Window`.
 
+Source and release builds: [github.com/h0ngliangli/vsc-ext-new-title](https://github.com/h0ngliangli/vsc-ext-new-title).
+
 ## Localization
 
 The extension ships English and Chinese. Manifest strings (display name, description, command titles, setting descriptions) come from `package.nls.json` and `package.nls.zh-cn.json`; runtime messages come from `l10n/bundle.l10n.zh-cn.json`. An English UI shows English, a Chinese UI shows Chinese.
@@ -96,6 +100,8 @@ If you already set `window.title` (user or workspace level), your value wins and
 ## Development
 
 ```bash
+git clone https://github.com/h0ngliangli/vsc-ext-new-title.git
+cd vsc-ext-new-title
 npm install
 npm run lint
 ```

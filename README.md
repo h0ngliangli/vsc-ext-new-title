@@ -22,7 +22,7 @@ The title becomes `Acme admin dashboard`.
 1. Install the extension (see [Install](#install)).
 2. Open any project. The title becomes the project name on its own.
 
-Pick where the title comes from with `newTitle.mode`:
+Pick where the title comes from with `newTitle.mode` (see [Settings](#settings)):
 
 | Mode | Title shows |
 | --- | --- |

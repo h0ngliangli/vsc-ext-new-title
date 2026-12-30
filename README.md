@@ -2,6 +2,9 @@
 
 [github.com/h0ngliangli/vsc-ext-new-title](https://github.com/h0ngliangli/vsc-ext-new-title) · MIT
 
+[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/h0ngliangli.vsc-ext-new-title?label=marketplace&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=h0ngliangli.vsc-ext-new-title)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/h0ngliangli.vsc-ext-new-title?label=installs&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=h0ngliangli.vsc-ext-new-title)
+
 Show the **project name** in the VS Code window title instead of the current file name. When you keep several windows open, you can tell which project each one belongs to at a glance.
 
 The default title reads `file — project`. The file name comes first and changes constantly, so with a few windows open they all look alike. After installing this extension the title becomes:
@@ -60,15 +63,32 @@ In a multi-root workspace the name comes from the folder of the active editor. `
 
 ## Install
 
+**From the Marketplace** (easiest). Search `New Title` in the Extensions view (`Ctrl+Shift+X`), or:
+
 ```bash
-code --install-extension vsc-ext-new-title-0.1.3.vsix
+code --install-extension h0ngliangli.vsc-ext-new-title
+```
+
+**From a VSIX**, if you prefer an offline install or a build that is not published yet:
+
+```bash
+code --install-extension vsc-ext-new-title-0.1.4.vsix
 ```
 
 Or open the Extensions view, click `...` in the top right, and choose `Install from VSIX...`.
 
+**From source**, for development:
+
+```bash
+git clone https://github.com/h0ngliangli/vsc-ext-new-title.git
+cd vsc-ext-new-title
+npm install
+npm run package
+```
+
 Reload the window afterwards: `Developer: Reload Window`.
 
-Source and release builds: [github.com/h0ngliangli/vsc-ext-new-title](https://github.com/h0ngliangli/vsc-ext-new-title).
+The extension asks for no telemetry, no network access, and no account. Everything it needs is read from the local file system.
 
 ## Localization
 

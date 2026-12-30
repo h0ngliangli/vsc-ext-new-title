@@ -12,3 +12,4 @@ vsc-extension-quickstart.md
 .title
 *.vsix
 images/**
+!images/icon.png

@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.1.4
+
+- 上架 Visual Studio Marketplace（`h0ngliangli.vsc-ext-new-title`），发布改用 GitHub Actions + Trusted Publishing（OIDC），不再依赖 PAT。
+- 新增扩展图标 `images/icon.png`（128×128 PNG）。
+- README 增加 Marketplace 安装方式、版本与安装量徽章。
+- 修复：`.vscodeignore` 之前没有排除 `.github/**`，workflow 文件会被打进安装包。
+
 ## 0.1.3
 
 - 双语支持：`package.nls.json` + `package.nls.zh-cn.json` 提供扩展名、描述、命令标题、设置说明；`l10n/bundle.l10n.zh-cn.json` 提供运行时提示。英文界面显示英文，中文界面显示中文。

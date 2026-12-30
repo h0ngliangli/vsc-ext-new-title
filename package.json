@@ -1,0 +1,106 @@
+{
+  "name": "vsc-ext-new-title",
+  "displayName": "New Title",
+  "description": "把窗口标题改成项目名或 .title 里写的自定义标题，多窗口切换时一眼认出是哪个项目。",
+  "version": "0.1.2",
+  "publisher": "woody",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "newTitle.refresh",
+        "title": "刷新窗口标题",
+        "category": "New Title"
+      },
+      {
+        "command": "newTitle.editTitleFile",
+        "title": "编辑 .title 文件",
+        "category": "New Title"
+      },
+      {
+        "command": "newTitle.toggleFileName",
+        "title": "切换是否显示当前文件名",
+        "category": "New Title"
+      },
+      {
+        "command": "newTitle.restoreWindowTitle",
+        "title": "清掉自定义 window.title",
+        "category": "New Title"
+      }
+    ],
+    "configurationDefaults": {
+      "window.title": "${dirty}${newTitle}"
+    },
+    "configuration": {
+      "title": "New Title",
+      "properties": {
+        "newTitle.mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "project",
+            "custom"
+          ],
+          "enumDescriptions": [
+            "有 .title 就用 .title，没有就用项目名",
+            "只用项目（文件夹）名，忽略 .title",
+            "只用 .title，没有这个文件就回退到项目名"
+          ],
+          "default": "auto",
+          "description": "标题从哪里来。"
+        },
+        "newTitle.titleFile": {
+          "type": "string",
+          "default": ".title",
+          "description": "自定义标题的文件名，放在项目根目录。"
+        },
+        "newTitle.showActiveFileName": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否在标题里额外显示当前文件名（放在项目名后面）。"
+        },
+        "newTitle.separator": {
+          "type": "string",
+          "default": " — ",
+          "description": "项目名和文件名之间的分隔符。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.150.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "globals": "^17.15.1",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

@@ -19,6 +19,10 @@ Acme admin dashboard
 
 The title becomes `Acme admin dashboard`.
 
+Four projects open at once, as seen in Alt-Tab — every window says which project it is, and nothing shows the file you happen to be editing:
+
+![Four VS Code windows titled by project name instead of file name](images/window-titles.png)
+
 ## Usage
 
 1. Install the extension (see [Install](#install)).

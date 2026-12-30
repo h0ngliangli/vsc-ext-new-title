@@ -3,7 +3,7 @@ const vscode = require('vscode');
 
 suite('New Title', () => {
 	test('扩展能激活并注册命令', async () => {
-		const extension = vscode.extensions.getExtension('woody.vsc-ext-new-title');
+		const extension = vscode.extensions.getExtension('h0ngliangli.vsc-ext-new-title');
 		assert.ok(extension, '找不到扩展');
 		await extension.activate();
 

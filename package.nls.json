@@ -1,0 +1,15 @@
+{
+  "displayName": "New Title",
+  "description": "Show the project name (or a custom .title label) in the VS Code window title, so you can tell windows apart when switching between projects.",
+  "newTitle.refresh.title": "Refresh Window Title",
+  "newTitle.editTitleFile.title": "Edit .title File",
+  "newTitle.toggleFileName.title": "Toggle File Name in Title",
+  "newTitle.restoreWindowTitle.title": "Clear Custom window.title",
+  "newTitle.mode.description": "Where the window title comes from.",
+  "newTitle.mode.auto": ".title if present, otherwise the project name",
+  "newTitle.mode.project": "Project (folder) name only, ignores .title",
+  "newTitle.mode.custom": ".title only; falls back to the project name when the file is missing",
+  "newTitle.titleFile.description": "Name of the custom title file, placed at the project root.",
+  "newTitle.showActiveFileName.description": "Also show the active file name, after the project name.",
+  "newTitle.separator.description": "Separator between project name and file name."
+}

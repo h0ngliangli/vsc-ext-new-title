@@ -132,7 +132,9 @@ async function ensureVariable() {
     } catch {
         variableBroken = true;
         vscode.window.showErrorMessage(
-            'New Title: 当前 VS Code 版本不支持窗口标题变量（需要 1.93 及以上），扩展无法修改标题。'
+            vscode.l10n.t(
+                'New Title: this VS Code version does not support window title variables (1.93+ required), so the title cannot be changed.'
+            )
         );
     }
     return variableReady;
@@ -156,12 +158,15 @@ async function ensureTemplate() {
     }
     prompting = true;
     try {
+        const fixAction = vscode.l10n.t('Fix it for me');
         const choice = await vscode.window.showWarningMessage(
-            `New Title: 你的 window.title 里没有 \${${VARIABLE_NAME}}，窗口标题不会被接管。`,
-            '帮我改',
-            '我自己改'
+            vscode.l10n.t(
+                'New Title: your window.title does not include ${newTitle}, so the window title will not be taken over.'
+            ),
+            fixAction,
+            vscode.l10n.t('I will do it myself')
         );
-        if (choice === '帮我改') {
+        if (choice === fixAction) {
             // 用户点了按钮，明确同意改，才写入用户设置
             await windowConfig.update('title', TITLE_TEMPLATE, vscode.ConfigurationTarget.Global);
             return true;
@@ -212,7 +217,7 @@ function refreshQuietly() {
 async function openTitleFile() {
     const folders = vscode.workspace.workspaceFolders ?? [];
     if (folders.length === 0) {
-        vscode.window.showErrorMessage('New Title: 先打开一个文件夹，再来编辑 .title。');
+        vscode.window.showErrorMessage(vscode.l10n.t('New Title: open a folder first, then edit .title.'));
         return;
     }
     const folder = activeWorkspaceFolder() ?? folders[0];
@@ -221,7 +226,10 @@ async function openTitleFile() {
     try {
         await vscode.workspace.fs.stat(uri);
     } catch {
-        const template = `# 以 # 开头的行会被忽略，第一行有效内容就是这个窗口的标题\n${folder.name}\n`;
+        const hint = vscode.l10n.t(
+            '# Lines starting with # are ignored. The first non-empty line becomes this window title.'
+        );
+        const template = `${hint}\n${folder.name}\n`;
         await vscode.workspace.fs.writeFile(uri, Buffer.from(template, 'utf8'));
     }
 
@@ -233,7 +241,9 @@ async function openTitleFile() {
 async function restoreWindowTitle() {
     const windowConfig = vscode.workspace.getConfiguration('window');
     await windowConfig.update('title', undefined, vscode.ConfigurationTarget.Global);
-    vscode.window.showInformationMessage('New Title: 已清掉你自己设置过的 window.title，回到默认值。');
+    vscode.window.showInformationMessage(
+        vscode.l10n.t('New Title: cleared your custom window.title; back to the default.')
+    );
 }
 
 /**
@@ -244,7 +254,7 @@ function activate(extensionContext) {
         vscode.commands.registerCommand('newTitle.refresh', async () => {
             const label = await applyTitle();
             if (label) {
-                vscode.window.showInformationMessage(`New Title: 当前标题 "${label}"`);
+                vscode.window.showInformationMessage(vscode.l10n.t('New Title: the title is now "{0}"', label));
             }
         }),
         vscode.commands.registerCommand('newTitle.editTitleFile', openTitleFile),

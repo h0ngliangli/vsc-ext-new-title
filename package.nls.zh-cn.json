@@ -1,0 +1,15 @@
+{
+  "displayName": "New Title",
+  "description": "把窗口标题改成项目名或 .title 里写的自定义标题，多个窗口切换时一眼认出是哪个项目。",
+  "newTitle.refresh.title": "刷新窗口标题",
+  "newTitle.editTitleFile.title": "编辑 .title 文件",
+  "newTitle.toggleFileName.title": "切换是否显示当前文件名",
+  "newTitle.restoreWindowTitle.title": "清掉自定义 window.title",
+  "newTitle.mode.description": "标题从哪里来。",
+  "newTitle.mode.auto": "有 .title 就用 .title，没有就用项目名",
+  "newTitle.mode.project": "只用项目（文件夹）名，忽略 .title",
+  "newTitle.mode.custom": "只用 .title，没有这个文件就回退到项目名",
+  "newTitle.titleFile.description": "自定义标题的文件名，放在项目根目录。",
+  "newTitle.showActiveFileName.description": "是否在标题里额外显示当前文件名（放在项目名后面）。",
+  "newTitle.separator.description": "项目名和文件名之间的分隔符。"
+}

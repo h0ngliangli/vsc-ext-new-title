@@ -1,0 +1,10 @@
+{
+  "New Title: this VS Code version does not support window title variables (1.93+ required), so the title cannot be changed.": "New Title: 当前 VS Code 版本不支持窗口标题变量（需要 1.93 及以上），扩展无法修改标题。",
+  "New Title: your window.title does not include ${newTitle}, so the window title will not be taken over.": "New Title: 你的 window.title 里没有 ${newTitle}，窗口标题不会被接管。",
+  "Fix it for me": "帮我改",
+  "I will do it myself": "我自己改",
+  "New Title: open a folder first, then edit .title.": "New Title: 先打开一个文件夹，再来编辑 .title。",
+  "# Lines starting with # are ignored. The first non-empty line becomes this window title.": "# 以 # 开头的行会被忽略，第一行有效内容就是这个窗口的标题。",
+  "New Title: cleared your custom window.title; back to the default.": "New Title: 已清掉你自己设置过的 window.title，回到默认值。",
+  "New Title: the title is now \"{0}\"": "New Title: 当前标题是 \"{0}\""
+}

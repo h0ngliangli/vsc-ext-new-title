@@ -1,5 +1,11 @@
 # Change Log
 
+## 0.1.3
+
+- 双语支持：`package.nls.json` + `package.nls.zh-cn.json` 提供扩展名、描述、命令标题、设置说明；`l10n/bundle.l10n.zh-cn.json` 提供运行时提示。英文界面显示英文，中文界面显示中文。
+- README 改为英文（Marketplace 只显示一份 README，不支持多语言）。
+- eslint 忽略 `npm test` 下载下来的 `.vscode-test/`。
+
 ## 0.1.2
 
 - 改成用 `contributes.configurationDefaults` 提供 `window.title` 的默认值，不再写用户的 `settings.json`。卸载扩展即自动还原，零残留。

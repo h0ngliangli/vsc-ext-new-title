@@ -47,20 +47,26 @@ In a multi-root workspace the name comes from the folder of the active editor. `
 
 | Command | What it does |
 | --- | --- |
-| `New Title: 刷新窗口标题` | Re-read `.title` right away (normally automatic) |
-| `New Title: 编辑 .title 文件` | Open `.title`, creating it with the project name if missing |
-| `New Title: 切换是否显示当前文件名` | Toggle the file name on and off |
-| `New Title: 清掉自定义 window.title` | If you set `window.title` yourself, this clears it |
+| `New Title: Refresh Window Title` | Re-read `.title` right away (normally automatic) |
+| `New Title: Edit .title File` | Open `.title`, creating it with the project name if missing |
+| `New Title: Toggle File Name in Title` | Toggle the file name on and off |
+| `New Title: Clear Custom window.title` | If you set `window.title` yourself, this clears it |
 
 ## Install
 
 ```bash
-code --install-extension vsc-ext-new-title-0.1.2.vsix
+code --install-extension vsc-ext-new-title-0.1.3.vsix
 ```
 
 Or open the Extensions view, click `...` in the top right, and choose `Install from VSIX...`.
 
 Reload the window afterwards: `Developer: Reload Window`.
+
+## Localization
+
+The extension ships English and Chinese. Manifest strings (display name, description, command titles, setting descriptions) come from `package.nls.json` and `package.nls.zh-cn.json`; runtime messages come from `l10n/bundle.l10n.zh-cn.json`. An English UI shows English, a Chinese UI shows Chinese.
+
+The README itself is a single file: the Marketplace renders one `README.md` per extension, with no per-language variants.
 
 ## How it works
 
@@ -69,7 +75,7 @@ Two steps, and neither one edits your settings file.
 1. **Get a per-window value.** VS Code has no public "set the window title" API, but the workbench exposes an internal command, `registerWindowTitleVariable(name, contextKey)`. It registers a variable that only `window.title` can use, and its value comes from a context key in the current window. Context keys are per window, so every window can have its own title, and nothing gets written into a project's `.vscode/settings.json` or into git.
 2. **Put the variable in the default title.** `contributes.configurationDefaults` in `package.json` overrides the *default* value of `window.title` with `${dirty}${newTitle}`. That only applies while you have not set `window.title` yourself, and it goes away when the extension is uninstalled. No `settings.json` edits, no leftovers.
 
-If you already set `window.title` (user or workspace level), your value wins and the variable will not show. The extension warns you, and only writes a setting after you click **帮我改**.
+If you already set `window.title` (user or workspace level), your value wins and the variable will not show. The extension warns you, and only writes a setting after you click **Fix it for me**.
 
 ## Caveats
 

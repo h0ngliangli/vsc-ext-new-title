@@ -1,115 +1,115 @@
 # New Title
 
-让 VS Code 窗口标题显示**项目名**，而不是当前文件名。多个窗口来回切的时候，一眼就能认出是哪个项目。
+Show the **project name** in the VS Code window title instead of the current file name. When you keep several windows open, you can tell which project each one belongs to at a glance.
 
-默认标题是 `文件名 — 项目名`，文件名占最前面、还老在变，所以窗口一多就很难认。装完这个扩展，标题变成：
+The default title reads `file — project`. The file name comes first and changes constantly, so with a few windows open they all look alike. After installing this extension the title becomes:
 
 ```
 my-project
 ```
 
-想要自定义就在项目根目录写个 `.title`：
+Want a custom label? Put a `.title` file in the project root:
 
 ```
-# 以 # 开头的行会被忽略
-给甲方做的后台
+# lines starting with # are ignored
+Acme admin dashboard
 ```
 
-标题就变成 `给甲方做的后台`。
+The title becomes `Acme admin dashboard`.
 
-## 用法
+## Usage
 
-1. 装扩展（见下面「安装」）。
-2. 打开任意项目，标题自动变成项目名。
+1. Install the extension (see [Install](#install)).
+2. Open any project. The title becomes the project name on its own.
 
-三种模式靠设置 `newTitle.mode` 切换：
+Pick where the title comes from with `newTitle.mode`:
 
-| 模式 | 标题显示 |
+| Mode | Title shows |
 | --- | --- |
-| `auto`（默认） | 有 `.title` 就用它，没有就用项目名 |
-| `project` | 只用项目（文件夹）名，忽略 `.title` |
-| `custom` | 只用 `.title`，没有这个文件就回退到项目名 |
+| `auto` (default) | `.title` if present, otherwise the project name |
+| `project` | Project (folder) name only, ignores `.title` |
+| `custom` | `.title` only, falls back to the project name when the file is missing |
 
-再打开 `newTitle.showActiveFileName`，标题变成 `项目名 — 文件名`，文件名放在项目名后面，顺序比默认的舒服。
+Turn on `newTitle.showActiveFileName` to get `project — file`. The file name sits after the project name, which reads better than the default order.
 
-多根工作区（多文件夹）时，按当前编辑器所属的文件夹取名字；`.title` 也是先找当前编辑器所在文件夹，找不到再看别的文件夹。
+In a multi-root workspace the name comes from the folder of the active editor. `.title` is looked up in that folder first, then in the other folders.
 
-## 设置
+## Settings
 
-| 设置 | 默认 | 说明 |
+| Setting | Default | Meaning |
 | --- | --- | --- |
-| `newTitle.mode` | `auto` | 标题来源：有 `.title` 用 `.title`，否则项目名 |
-| `newTitle.titleFile` | `.title` | 自定义标题文件名，放项目根目录 |
-| `newTitle.showActiveFileName` | `false` | 标题里是否带上当前文件名 |
-| `newTitle.separator` | ` — ` | 项目名和文件名之间的分隔符 |
+| `newTitle.mode` | `auto` | Where the title comes from |
+| `newTitle.titleFile` | `.title` | Name of the custom title file, at the project root |
+| `newTitle.showActiveFileName` | `false` | Append the active file name |
+| `newTitle.separator` | ` — ` | Separator between project name and file name |
 
-## 命令
+## Commands
 
-| 命令 | 作用 |
+| Command | What it does |
 | --- | --- |
-| `New Title: 刷新窗口标题` | 手改完 `.title` 后立即生效（正常会自动生效） |
-| `New Title: 编辑 .title 文件` | 打开 `.title`，没有就按项目名创建一个 |
-| `New Title: 切换是否显示当前文件名` | 一键开关文件名 |
-| `New Title: 清掉自定义 window.title` | 万一你自己设过 `window.title`，用它恢复默认 |
+| `New Title: 刷新窗口标题` | Re-read `.title` right away (normally automatic) |
+| `New Title: 编辑 .title 文件` | Open `.title`, creating it with the project name if missing |
+| `New Title: 切换是否显示当前文件名` | Toggle the file name on and off |
+| `New Title: 清掉自定义 window.title` | If you set `window.title` yourself, this clears it |
 
-## 安装
+## Install
 
 ```bash
 code --install-extension vsc-ext-new-title-0.1.2.vsix
 ```
 
-或者扩展面板右上角 `...` → `Install from VSIX...`。
+Or open the Extensions view, click `...` in the top right, and choose `Install from VSIX...`.
 
-改完要重载窗口：`Developer: Reload Window`。
+Reload the window afterwards: `Developer: Reload Window`.
 
-## 它是怎么改标题的
+## How it works
 
-两步，都不用动你的设置文件。
+Two steps, and neither one edits your settings file.
 
-1. **拿到一个每窗口不同的值**：VS Code 没有公开的「设置窗口标题」API，但 workbench 有个内部命令 `registerWindowTitleVariable(name, contextKey)`，能注册一个只给 `window.title` 用的变量 `${newTitle}`，它的值来自当前窗口的 context key。context key 每窗口独立，所以不同窗口可以有不同标题，**不用往项目的 `.vscode/settings.json` 写东西，也不会进 git**。
-2. **让默认标题带上这个变量**：用 `package.json` 里的 `contributes.configurationDefaults`，把 `window.title` 的**默认值**借过来设成 `${dirty}${newTitle}`。这只在你没有自己设过 `window.title` 时生效，而且卸载扩展就自动还原——不改 `settings.json`，也不留残留。
+1. **Get a per-window value.** VS Code has no public "set the window title" API, but the workbench exposes an internal command, `registerWindowTitleVariable(name, contextKey)`. It registers a variable that only `window.title` can use, and its value comes from a context key in the current window. Context keys are per window, so every window can have its own title, and nothing gets written into a project's `.vscode/settings.json` or into git.
+2. **Put the variable in the default title.** `contributes.configurationDefaults` in `package.json` overrides the *default* value of `window.title` with `${dirty}${newTitle}`. That only applies while you have not set `window.title` yourself, and it goes away when the extension is uninstalled. No `settings.json` edits, no leftovers.
 
-如果你自己设过 `window.title`（用户级或项目级），你的值会盖过默认值，变量就不显示。这时扩展会提示你，点「帮我改」才写设置。
+If you already set `window.title` (user or workspace level), your value wins and the variable will not show. The extension warns you, and only writes a setting after you click **帮我改**.
 
-## 注意
+## Caveats
 
-- 需要 VS Code 1.150 及以上（`engines.vscode` 的声明）。用到的内部命令 `registerWindowTitleVariable` 从 1.93 就有，但类型定义按 1.150 对齐。
-- `.title` 文件名是 `.title`（前面有一个英文点，全小写），放在项目根目录。写成 `Title` 或 `title.txt` 都不认。
-- 如果你把 `window.title` 自定义成了不含 `${newTitle}` 的模板，标题不会生效，扩展会提示你加上（点「帮我改」才写设置）。
-- `.title` 是个人偏好，建议加进 `.gitignore`，别把「给甲方做的后台」这种名字提交上去。本仓库已经忽略它。
-- 标题栏是自定义样式（`window.titleBarStyle: custom`，Windows 默认）时，标题显示在标题栏中间；如果开了 Command Center，那段文字可能被遮住。
-- 默认值里没有 `${appName}`，所以标题不带 `Visual Studio Code`。想带上就把自己的 `window.title` 设成 `${dirty}${newTitle}${separator}${appName}`。
-- 空窗口（没打开文件夹）没有项目名可显示，标题就是 `Visual Studio Code`。
+- Requires VS Code 1.150 or newer (the `engines.vscode` declaration). The internal command has existed since 1.93, but the type definitions pin the floor at 1.150.
+- The file is `.title`: one leading dot, all lowercase, at the project root. `Title` or `title.txt` will not be picked up.
+- If your own `window.title` has no `${newTitle}` in it, the title stays as you set it. Accept the extension's prompt to fix it.
+- `.title` is a personal preference; add it to `.gitignore` so names like "Acme admin dashboard" do not end up in the repo. This repo already ignores it.
+- With the custom title bar (`window.titleBarStyle: custom`, the default on Windows) the title is drawn in the middle of the title bar. With the Command Center enabled, that text may be hidden.
+- The default carries no `${appName}`, so the title does not end with `Visual Studio Code`. To keep it, set your own `window.title` to `${dirty}${newTitle}${separator}${appName}`.
+- An empty window (no folder open) has no project name, so its title is `Visual Studio Code`.
 
-## 排查
+## Troubleshooting
 
-**F5 调试时找不到命令？** 命令在「扩展开发宿主」那个新窗口里（标题带 `[Extension Development Host]` 前缀），不在按 F5 的源窗口里。命令面板搜 `New Title`，会有 4 条。
+**Commands missing while debugging with F5?** They live in the *Extension Development Host* window, the one whose title starts with `[Extension Development Host]`, not in the window you pressed F5 in. Search `New Title` in the Command Palette; there are four.
 
-**F5 后标题没变？** 检查开发宿主里有没有打开文件夹。仓库里的 `launch.json` 已经把当前项目目录作为参数带上了，正常一启动就有。注意开发宿主的标题前缀是 VS Code 加的，扩展管不到。
+**Title unchanged after F5?** Check that the development host has a folder open. The `launch.json` in this repo passes the current project folder as an argument, so a fresh launch should. Note that the `[Extension Development Host]` prefix is added by VS Code, not by this extension.
 
-## 开发
+## Development
 
 ```bash
 npm install
 npm run lint
 ```
 
-按 F5 起一个扩展开发宿主窗口调试，开发宿主里的标题会带 `[Extension Development Host]` 前缀，这是 VS Code 自己加的，和扩展无关。
+Press F5 to launch an Extension Development Host. Its title carries the `[Extension Development Host]` prefix, added by VS Code and unrelated to this extension.
 
-打包：
+Package a VSIX:
 
 ```bash
 npm run package
 ```
 
-## 目录
+## Layout
 
 ```
-extension.js          全部逻辑，单个文件，无运行时依赖
-package.json          命令、设置项、window.title 默认值
-test/                 集成测试（只校验命令注册）
+extension.js          all the logic, single file, no runtime dependencies
+package.json          commands, settings, and the window.title default
+test/                 integration test (checks command registration)
 ```
 
 ## License
 
-MIT 许可，全文见仓库根目录的 `LICENSE` 文件。
+MIT. The full text is in `LICENSE` at the repo root.

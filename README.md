@@ -1,4 +1,4 @@
-# New Title
+# .title
 
 [github.com/h0ngliangli/vsc-ext-new-title](https://github.com/h0ngliangli/vsc-ext-new-title) · MIT
 
@@ -56,14 +56,14 @@ In a multi-root workspace the name comes from the folder of the active editor. `
 
 | Command | What it does |
 | --- | --- |
-| `New Title: Refresh Window Title` | Re-read `.title` right away (normally automatic) |
-| `New Title: Edit .title File` | Open `.title`, creating it with the project name if missing |
-| `New Title: Toggle File Name in Title` | Toggle the file name on and off |
-| `New Title: Clear Custom window.title` | If you set `window.title` yourself, this clears it |
+| `.title: Refresh Window Title` | Re-read `.title` right away (normally automatic) |
+| `.title: Edit .title File` | Open `.title`, creating it with the project name if missing |
+| `.title: Toggle File Name in Title` | Toggle the file name on and off |
+| `.title: Clear Custom window.title` | If you set `window.title` yourself, this clears it |
 
 ## Install
 
-**From the Marketplace** (easiest). Search `New Title` in the Extensions view (`Ctrl+Shift+X`), or:
+**From the Marketplace** (easiest). Search `.title` in the Extensions view (`Ctrl+Shift+X`), or:
 
 ```bash
 code --install-extension h0ngliangli.vsc-ext-new-title
@@ -72,7 +72,7 @@ code --install-extension h0ngliangli.vsc-ext-new-title
 **From a VSIX**, if you prefer an offline install or a build that is not published yet:
 
 ```bash
-code --install-extension vsc-ext-new-title-0.1.4.vsix
+code --install-extension vsc-ext-new-title-0.1.6.vsix
 ```
 
 Or open the Extensions view, click `...` in the top right, and choose `Install from VSIX...`.
@@ -117,7 +117,7 @@ If you already set `window.title` (user or workspace level), your value wins and
 
 ## Troubleshooting
 
-**Commands missing while debugging with F5?** They live in the *Extension Development Host* window, the one whose title starts with `[Extension Development Host]`, not in the window you pressed F5 in. Search `New Title` in the Command Palette; there are four.
+**Commands missing while debugging with F5?** They live in the *Extension Development Host* window, the one whose title starts with `[Extension Development Host]`, not in the window you pressed F5 in. Search `.title` in the Command Palette; there are four.
 
 **Title unchanged after F5?** Check that the development host has a folder open. The `launch.json` in this repo passes the current project folder as an argument, so a fresh launch should. Note that the `[Extension Development Host]` prefix is added by VS Code, not by this extension.
 

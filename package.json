@@ -2,7 +2,7 @@
   "name": "vsc-ext-new-title",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "publisher": "h0ngliangli",
   "icon": "images/icon.png",
   "keywords": [
@@ -46,29 +46,29 @@
       {
         "command": "newTitle.refresh",
         "title": "%newTitle.refresh.title%",
-        "category": "New Title"
+        "category": ".title"
       },
       {
         "command": "newTitle.editTitleFile",
         "title": "%newTitle.editTitleFile.title%",
-        "category": "New Title"
+        "category": ".title"
       },
       {
         "command": "newTitle.toggleFileName",
         "title": "%newTitle.toggleFileName.title%",
-        "category": "New Title"
+        "category": ".title"
       },
       {
         "command": "newTitle.restoreWindowTitle",
         "title": "%newTitle.restoreWindowTitle.title%",
-        "category": "New Title"
+        "category": ".title"
       }
     ],
     "configurationDefaults": {
       "window.title": "${dirty}${newTitle}"
     },
     "configuration": {
-      "title": "New Title",
+      "title": ".title",
       "properties": {
         "newTitle.mode": {
           "type": "string",

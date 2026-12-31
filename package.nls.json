@@ -1,5 +1,5 @@
 {
-  "displayName": "New Title",
+  "displayName": ".title",
   "description": "Show the project name (or a custom .title label) in the VS Code window title, so you can tell windows apart when switching between projects.",
   "newTitle.refresh.title": "Refresh Window Title",
   "newTitle.editTitleFile.title": "Edit .title File",

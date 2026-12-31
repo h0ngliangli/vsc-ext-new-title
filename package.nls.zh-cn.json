@@ -1,5 +1,5 @@
 {
-  "displayName": "New Title",
+  "displayName": ".title",
   "description": "把窗口标题改成项目名或 .title 里写的自定义标题，多个窗口切换时一眼认出是哪个项目。",
   "newTitle.refresh.title": "刷新窗口标题",
   "newTitle.editTitleFile.title": "编辑 .title 文件",

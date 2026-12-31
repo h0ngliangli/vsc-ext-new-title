@@ -1,7 +1,7 @@
 const assert = require('assert');
 const vscode = require('vscode');
 
-suite('New Title', () => {
+suite('.title', () => {
 	test('扩展能激活并注册命令', async () => {
 		const extension = vscode.extensions.getExtension('h0ngliangli.vsc-ext-new-title');
 		assert.ok(extension, '找不到扩展');

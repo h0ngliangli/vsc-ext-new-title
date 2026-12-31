@@ -1,5 +1,10 @@
 # Change Log
 
+## 0.1.6
+
+- 扩展显示名从 `New Title` 改为 `.title`，命令前缀、设置页标题、运行时提示一并同步。扩展 ID `h0ngliangli.vsc-ext-new-title` 不变，已装用户不受影响。
+- `vsc-extension-quickstart.md` 重写为开发与发布手册（本地验证、打包校验、OIDC 发布步骤、常见错误）。
+
 ## 0.1.5
 
 - 新增 `keywords`，提升在 Marketplace 搜索「window title」「project name」「multiple windows」等关键词时的命中率。

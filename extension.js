@@ -133,7 +133,7 @@ async function ensureVariable() {
         variableBroken = true;
         vscode.window.showErrorMessage(
             vscode.l10n.t(
-                'New Title: this VS Code version does not support window title variables (1.93+ required), so the title cannot be changed.'
+                '.title: this VS Code version does not support window title variables (1.93+ required), so the title cannot be changed.'
             )
         );
     }
@@ -161,7 +161,7 @@ async function ensureTemplate() {
         const fixAction = vscode.l10n.t('Fix it for me');
         const choice = await vscode.window.showWarningMessage(
             vscode.l10n.t(
-                'New Title: your window.title does not include ${newTitle}, so the window title will not be taken over.'
+                '.title: your window.title does not include ${newTitle}, so the window title will not be taken over.'
             ),
             fixAction,
             vscode.l10n.t('I will do it myself')
@@ -217,7 +217,7 @@ function refreshQuietly() {
 async function openTitleFile() {
     const folders = vscode.workspace.workspaceFolders ?? [];
     if (folders.length === 0) {
-        vscode.window.showErrorMessage(vscode.l10n.t('New Title: open a folder first, then edit .title.'));
+        vscode.window.showErrorMessage(vscode.l10n.t('.title: open a folder first, then edit .title.'));
         return;
     }
     const folder = activeWorkspaceFolder() ?? folders[0];
@@ -242,7 +242,7 @@ async function restoreWindowTitle() {
     const windowConfig = vscode.workspace.getConfiguration('window');
     await windowConfig.update('title', undefined, vscode.ConfigurationTarget.Global);
     vscode.window.showInformationMessage(
-        vscode.l10n.t('New Title: cleared your custom window.title; back to the default.')
+        vscode.l10n.t('.title: cleared your custom window.title; back to the default.')
     );
 }
 
@@ -254,7 +254,7 @@ function activate(extensionContext) {
         vscode.commands.registerCommand('newTitle.refresh', async () => {
             const label = await applyTitle();
             if (label) {
-                vscode.window.showInformationMessage(vscode.l10n.t('New Title: the title is now "{0}"', label));
+                vscode.window.showInformationMessage(vscode.l10n.t('.title: the title is now "{0}"', label));
             }
         }),
         vscode.commands.registerCommand('newTitle.editTitleFile', openTitleFile),

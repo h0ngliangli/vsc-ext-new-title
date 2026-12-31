@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.1.5
+
+- 新增 `keywords`，提升在 Marketplace 搜索「window title」「project name」「multiple windows」等关键词时的命中率。
+
 ## 0.1.4
 
 - 上架 Visual Studio Marketplace（`h0ngliangli.vsc-ext-new-title`），发布改用 GitHub Actions + Trusted Publishing（OIDC），不再依赖 PAT。

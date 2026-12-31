@@ -2,9 +2,19 @@
   "name": "vsc-ext-new-title",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "publisher": "h0ngliangli",
   "icon": "images/icon.png",
+  "keywords": [
+    "window title",
+    "title bar",
+    "project name",
+    "workspace name",
+    "custom title",
+    "multiple windows",
+    "window switcher",
+    "productivity"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
